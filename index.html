@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HOW MUCH? - Price Finder</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <a href="#dashboard" class="logo">HOW <span>MUCH?</span></a>
+
+    <nav>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#catalog">Products</a>
+        <a href="#compare">Compare Prices</a>
+        <a href="#manage">Add Product</a>
+    </nav>
+</header>
+
+<main>
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="dashboard">
+        <div class="welcome">
+            <div>
+                <p class="eyebrow">SMART PRICE FINDER</p>
+                <h1>Know the price.<br><span>Save your money.</span></h1>
+                <p>Discover products and compare prices from different stores.</p>
+                <a href="#catalog" class="primary-btn">Explore Products</a>
+            </div>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <p>Total Products</p>
+                <h2 id="totalProducts">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Total Store Offers</p>
+                <h2 id="totalOffers">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Product Categories</p>
+                <h2 id="totalCategories">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Cheapest Offer</p>
+                <h2 id="cheapestPrice">₱0</h2>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCT CATALOG -->
+    <section id="catalog" class="section">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">EXPLORE</p>
+                <h2>Product Catalog</h2>
+                <p>Find the products you're looking for.</p>
+            </div>
+        </div>
+
+        <div class="filters">
+            <input type="search" id="searchInput"
+                placeholder="Search products...">
+
+            <select id="categoryFilter">
+                <option value="All">All Categories</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Clothing">Clothing</option>
+                <option value="Food">Food</option>
+                <option value="Accessories">Accessories</option>
+                <option value="Home">Home & Living</option>
+            </select>
+
+            <select id="sortFilter">
+                <option value="default">Sort: Default</option>
+                <option value="low">Price: Lowest First</option>
+                <option value="high">Price: Highest First</option>
+                <option value="az">Name: A-Z</option>
+            </select>
+        </div>
+
+        <div id="productList" class="product-grid"></div>
+    </section>
+
+    <!-- PRICE COMPARISON -->
+    <section id="compare" class="section compare-section">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">SAVE MORE</p>
+                <h2>Price Comparison</h2>
+                <p>Check which store offers the lowest price.</p>
+            </div>
+        </div>
+
+        <div class="comparison-search">
+            <select id="compareSelect">
+                <option value="">Select a product</option>
+            </select>
+            <button id="compareButton">Compare Prices</button>
+        </div>
+
+        <div id="comparisonResult" class="comparison-result">
+            <p>Select a product to compare its store offers.</p>
+        </div>
+    </section>
+
+    <!-- PRODUCT MANAGEMENT -->
+    <section id="manage" class="section manage-section">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">MANAGE YOUR CATALOG</p>
+                <h2>Add Product or Store Offer</h2>
+                <p>Add a new product or another store price for an existing product.</p>
+            </div>
+        </div>
+
+        <div class="form-container">
+            <form id="productForm">
+
+                <label for="productName">Product Name</label>
+                <input type="text" id="productName"
+                    placeholder="Example: Wireless Headphones" required>
+
+                <label for="productCategory">Category</label>
+                <select id="productCategory" required>
+                    <option value="">Choose Category</option>
+                    <option value="Electronics">Electronics</option>
+                    <option value="Clothing">Clothing</option>
+                    <option value="Food">Food</option>
+                    <option value="Accessories">Accessories</option>
+                    <option value="Home">Home & Living</option>
+                </select>
+
+                <label for="productPrice">Price (₱)</label>
+                <input type="number" id="productPrice"
+                    min="0.01" step="0.01" placeholder="Enter price" required>
+
+                <label for="productStore">Store Name</label>
+                <input type="text" id="productStore"
+                    placeholder="Example: Shopee" required>
+
+                <label for="productImage">Product Image URL (optional)</label>
+                <input type="url" id="productImage"
+                    placeholder="https://example.com/image.jpg">
+
+                <label for="productLink">Store Product Link (optional)</label>
+                <input type="url" id="productLink"
+                    placeholder="https://example.com/product">
+
+                <button type="submit" class="primary-btn">
+                    Save Product / Offer
+                </button>
+            </form>
+
+            <div class="form-note">
+                <h3>How it works</h3>
+                <p>
+                    Enter a product name and store price. If the product
+                    already exists, the new store offer will be added
+                    to that product instead of creating a duplicate.
+                </p>
+                <p>
+                    Example: Add Wireless Headphones from Shopee and
+                    then add Wireless Headphones from Lazada.
+                </p>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <h2>HOW <span>MUCH?</span></h2>
+    <p>Find the best price. Make smarter purchases.</p>
+    <p>© 2026 HOW MUCH? All Rights Reserved.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
